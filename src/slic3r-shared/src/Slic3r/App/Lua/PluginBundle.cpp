@@ -27,7 +27,8 @@ using Result = tl::expected<T, std::string>;
 namespace {
 const std::map<PluginApiType, std::string> PLUGIN_API_TYPE_NAMES = {
     {PluginApiType::Project, "project.plugin"},
-    {PluginApiType::PrintMode, "print.print_mode"}
+    {PluginApiType::PrintMode, "print.print_mode"},
+    {PluginApiType::SlicingIslandOrder, "slicing.island_order"}
 };
 }
 
