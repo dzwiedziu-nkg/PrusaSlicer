@@ -446,6 +446,7 @@ private:
     void calculate_extrusion_speed_limits();
 
     void slice_volumes();
+    void clip_overhangs();
     // Has any support (not counting the raft).
     void detect_surfaces_type();
     void process_external_surfaces();
