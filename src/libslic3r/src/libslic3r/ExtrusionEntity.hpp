@@ -182,6 +182,11 @@ struct ExtrusionAttributes : ExtrusionFlow
     std::optional<uint16_t> perimeter_index;
     // Set for parts of extrusions printed over specific areas, see split_extrusions_by_speed_limit_region().
     ExtrusionSpeedLimits speed_limits;
+    // Print speed in mm/s asked for by a plugin, overriding the one the role would pick.
+    // The slicer has one speed per role, and some of the things a planner does need a
+    // different one for part of a role - a bridge cast over open air wants to be slower than
+    // the same role laid over infill, and the two are one role here.
+    std::optional<float> planned_speed;
 };
 
 inline bool operator==(const ExtrusionAttributes& lhs, const ExtrusionAttributes& rhs)
@@ -189,7 +194,8 @@ inline bool operator==(const ExtrusionAttributes& lhs, const ExtrusionAttributes
     return static_cast<const ExtrusionFlow&>(lhs) == static_cast<const ExtrusionFlow&>(rhs)
         && lhs.role == rhs.role
         && lhs.overhang_attributes == rhs.overhang_attributes
-        && lhs.speed_limits == rhs.speed_limits;
+        && lhs.speed_limits == rhs.speed_limits
+        && lhs.planned_speed == rhs.planned_speed;
 }
 
 class ExtrusionPath : public ExtrusionEntity
