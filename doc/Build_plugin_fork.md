@@ -1,6 +1,6 @@
 # Building and running this fork
 
-This is a fork of PrusaSlicer `3.0.0-alpha14` that adds **slicing plugin hooks** — eleven
+This is a fork of PrusaSlicer `3.0.0-alpha15` that adds **slicing plugin hooks** — eleven
 extension points that let a Lua plugin influence slicing itself, which the released
 plugin system cannot do. Stock `3.0.0-alpha13` and later run two kinds of Lua plugin,
 `project.plugin` (invoked from the Plugins menu) and `print.print_mode` (a *Print Goal*,
