@@ -398,6 +398,12 @@ millimetre of path has to carry to cover the surface at `surface.spacing`, and a
 spokes has no single spacing at all. Values outside 0.05 to 5.0 are clamped, and a
 `flow_ratio` that is not a number is refused along with the rest of the answer.
 
+`speed` is a print speed in mm/s for the surface's paths, in place of the one their role would
+get - both kinds of bridge share `bridge_speed`, and a planner may want them apart. The slicer
+still caps it the way it caps its own speeds: by `max_volumetric_speed`, and since
+`3.0.0-alpha15` also by `over_bridge_speed` where a path runs over a bridge and by
+`over_support_interface_speed` over a support interface.
+
 The region is given already grown over its anchors, so for a bridge the paths may and
 should reach out to its edge.
 
