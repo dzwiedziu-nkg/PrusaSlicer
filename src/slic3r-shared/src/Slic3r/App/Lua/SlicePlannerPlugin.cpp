@@ -47,8 +47,8 @@ std::optional<Plugin> find_plugin(const std::vector<std::string>& plugin_paths)
  * @brief Runs one plugin's plan_slice() as a SlicePlanner::Strategy.
  *
  * Owns the Lua state the plugin runs in. Held by shared_ptr and never moved, because the
- * sandboxed require() implementation keeps references to both. Layers are offered one at a
- * time from the bottom up, so unlike the perimeter planner there is no lock here.
+ * sandboxed require() implementation keeps references to both. One object's layers are offered
+ * one at a time from the bottom up, but a plate's objects are sliced in parallel, hence m_mutex.
  */
 class Runner
 {

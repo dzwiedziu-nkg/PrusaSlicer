@@ -400,9 +400,11 @@ spokes has no single spacing at all. Values outside 0.05 to 5.0 are clamped, and
 
 `speed` is a print speed in mm/s for the surface's paths, in place of the one their role would
 get - both kinds of bridge share `bridge_speed`, and a planner may want them apart. The slicer
-still caps it the way it caps its own speeds: by `max_volumetric_speed`, and since
-`3.0.0-alpha15` also by `over_bridge_speed` where a path runs over a bridge and by
-`over_support_interface_speed` over a support interface.
+still caps it the way it caps its own speeds: by the filament's
+`filament_max_volumetric_speed`, by `over_bridge_speed` where a path runs over a bridge and by
+`over_support_interface_speed` over a support interface. The print setting
+`max_volumetric_speed` used to cap it as well; `3.0.0-beta1` removed that setting, so a
+profile that relied on it now caps nothing until the limit is put on the filament.
 
 The region is given already grown over its anchors, so for a bridge the paths may and
 should reach out to its edge.
@@ -749,9 +751,7 @@ The layers of one object arrive in order and one at a time. **The objects of a p
 in parallel**, though, so a plugin is entered from several threads at once whenever the plate
 holds more than one object. The Lua bridge serializes itself with a mutex, as the fill, pass and
 perimeter planners do; a plugin does not have to be thread safe, but it is a serialization
-point. Unlike the fill,
-pass and perimeter planners it is never entered concurrently, so a strategy here needs no lock
-of its own.
+point.
 
 ### `slicing.resume_planner`
 

@@ -1,6 +1,6 @@
 # Building and running this fork
 
-This is a fork of PrusaSlicer `3.0.0-alpha15` that adds **slicing plugin hooks** — eleven
+This is a fork of PrusaSlicer `3.0.0-beta1` that adds **slicing plugin hooks** — eleven
 extension points that let a Lua plugin influence slicing itself, which the released
 plugin system cannot do. Stock `3.0.0-alpha13` and later run two kinds of Lua plugin,
 `project.plugin` (invoked from the Plugins menu) and `print.print_mode` (a *Print Goal*,
@@ -26,15 +26,18 @@ are. This exact set is what the fork is built with on Mint 22.1:
 
 ```bash
 sudo apt install git build-essential autoconf cmake libtool ninja-build \
-    libglu1-mesa-dev libgtk-3-dev libdbus-1-dev libwebkit2gtk-4.1-dev libhidapi-dev texinfo
+    libglu1-mesa-dev libgtk-3-dev libdbus-1-dev libwebkit2gtk-4.1-dev libhidapi-dev texinfo \
+    libegl-dev libwayland-dev
 ```
 
 `ninja-build` is optional; `make` is used by default. `libtool` is in upstream's list since
 `3.0.0-alpha12`: the MPFR dependency runs `autoreconf`, which fails without `libtoolize`.
 `libhidapi-dev` is in it since `3.0.0-alpha13`, which reads a 3D mouse through it: on Linux
 the dependency build does not build hidapi, it expects the system library (found through
-`pkg-config`, so a hidapi built into the deps prefix works too). Nothing else was needed — no
-PPA, no manually installed library.
+`pkg-config`, so a hidapi built into the deps prefix works too). `libegl-dev` and
+`libwayland-dev` are in it since `3.0.0-beta1`, which builds wxWidgets with its EGL canvas so
+that the 3D view works under Wayland; without them wxWidgets is built without EGL and the
+slicer then refuses to compile. Nothing else was needed — no PPA, no manually installed library.
 
 ## 2. Build the dependencies — once, and it is slow
 
@@ -58,6 +61,11 @@ CMake refuses to configure without it), Paho MQTT C and C++ (`find_package(PahoM
 required), and `libspnav` (Linux, optional). libbgcode also moved to `167c8e1` (MeatPack
 fixes). Building only those targets in `deps/build` — `dep_matdb`, `dep_Paho`, `dep_Pahocpp`,
 `dep_LibBGCode` — is far cheaper than a full rebuild.
+
+A set from before `3.0.0-beta1` has an older wxWidgets, built without EGL, and GLEW 2.2: the
+slicer stops at `#error "wxWidgets was built without EGL"` and at an undeclared
+`glewContextInit`. Rebuild `dep_wxWidgets` (now 3.3.4) and `dep_GLEW` (now 2.3.1); nothing
+else in the set changed, and range-v3, GLFW and OpenCSG are no longer used at all.
 
 ## 3. Build the slicer
 
